@@ -127,7 +127,7 @@ proof, err := client.Inference.Attestation(ctx, "teepin/glm-5.3") // the live pr
 
 ### Errors, retries and rate limits
 
-Limits are per API key: by default 60 chat completions a minute and 10 at a time. A 429 is retried after its
+Limits are per API key: by default 600 chat completions a minute and 32 at a time. A 429 is retried after its
 `Retry-After`, and `teepin.IsRateLimited(err)` reports one that still failed.
 
 The server bills an answer once the model has written it, even if the caller has gone. So a chat is retried only
